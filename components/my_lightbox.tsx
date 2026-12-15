@@ -1,32 +1,37 @@
 "use client";
 
 import ImageGallery from "react-image-gallery";
-import "react-image-gallery/styles/css/image-gallery.css";
+import type { ImageGalleryRef } from "react-image-gallery";
+import "react-image-gallery/styles/image-gallery.css";
 import "./my-lightbox.css";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMediaQuery } from "react-responsive";
 import { Artwork } from "../types/artwork";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 export default function MyLightbox({ artworks }: { artworks: Artwork[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isSmallMobile = useMediaQuery({ maxWidth: 375 });
   const isLandscape = useMediaQuery({ maxHeight: 600 });
-  const galleryRef = useRef<ImageGallery>(null);
+  const galleryRef = useRef<ImageGalleryRef>(null);
   const hasInitialized = useRef(false);
 
-  const images = artworks
-    ? artworks.map((aw) => {
-        const z = {
-          original: aw.image_url,
-          fullscreen: aw.midsize_image_url,
-          thumbnail: aw.thumbnail_image_url,
-          description: `${aw.title}, ${aw.width} X ${aw.height}, ${aw.year}, ${aw.media}`,
-        };
-        return z;
-      })
-    : [];
+  const images = useMemo(
+    () =>
+      artworks
+        ? artworks.map((aw) => {
+            const z = {
+              original: aw.image_url,
+              fullscreen: aw.midsize_image_url,
+              thumbnail: aw.thumbnail_image_url,
+              description: `${aw.title}, ${aw.width} X ${aw.height}, ${aw.year}, ${aw.media}`,
+            };
+            return z;
+          })
+        : [],
+    [artworks],
+  );
 
   useEffect(() => {
     if (!hasInitialized.current && galleryRef.current && artworks.length > 0) {
