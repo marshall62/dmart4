@@ -25,6 +25,17 @@ function Composer() {
               />
             </a>
           </figure>
+          <figure className="my-6">
+            <a href="/viewer.jpeg">
+              <Image
+                src="/viewer.jpeg"
+                alt="viewer device"
+                width={1600}
+                height={1200}
+                className="w-full max-w-2xl h-auto"
+              />
+            </a>
+          </figure>
           <p>
             For most situations I use a very simple viewer which is just two
             right-angled pieces of thin plywood that I fit together to form an
@@ -72,7 +83,7 @@ function Composer() {
             rely on it. It's got some other features like black and white mode
             and posterizing which can be useful. Try it out and see! It's free!
             If you really like it and want to help me cover the cost of keeping
-            it online in the Apple Store, you can make a donation below.
+            it online in the Apple Store, you can make a donation below.  I might be convinced to build this for Android phones if I get the sense that there are users of this app!
             Suggestions welcome.
           </p>
         </div>
